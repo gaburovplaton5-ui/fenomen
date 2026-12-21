@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Феномен — Бирюзовая версия</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B0D10}iframe{display:block;border:0;width:100%;height:100%;background:#0B0D10}</style>
+</head>
+<body>
+<iframe id="page" title="Феномен — Бирюзовая версия" allow="fullscreen"></iframe>
+<script>
+const viewport = window.matchMedia('(max-width: 767px)');
+const phone = navigator.userAgentData?.mobile === true || /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent);
+const page = document.getElementById('page');
+function selectLayout() {
+  const source = phone || viewport.matches ? './mobile/index.html' : './desktop/index.html';
+  if (page.getAttribute('src') !== source) page.setAttribute('src', source);
+}
+viewport.addEventListener('change', selectLayout);
+selectLayout();
+</script>
+</body>
+</html>

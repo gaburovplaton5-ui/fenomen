@@ -1,0 +1,37 @@
+/* The accent exists only while the drawing front passes a guide. */
+[data-grid-reveal="vertical"] { overflow: hidden; }
+
+[data-grid-reveal="vertical"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: var(--grid-tip-y, 0px);
+  width: 1px;
+  height: 74px;
+  opacity: var(--grid-tip-alpha, 0);
+  background: linear-gradient(180deg, transparent, rgba(127, 152, 255,.5) 65%, transparent);
+}
+
+[data-grid-reveal="horizontal"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #7F98FF;
+  opacity: var(--grid-branch-alpha, 0);
+}
+
+.grid-reveal-node {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(127, 152, 255,.75);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(127, 152, 255,.16);
+  transform: translate(-50%, -50%) scale(.55);
+  opacity: 0;
+  pointer-events: none;
+}

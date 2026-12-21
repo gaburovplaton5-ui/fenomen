@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Феномен — фиолетовая мобильная версия</title>
+<style>
+html,body{margin:0;background:#0B0D10;overflow-x:hidden}
+#wrap{position:relative;margin:auto;width:390px;height:10613px;overflow:hidden}
+#site{position:absolute;left:0;top:0;width:390px;transform-origin:top left}
+iframe{display:block;border:0;width:390px;background:#0B0D10}
+</style>
+</head>
+<body>
+<main id="wrap"><div id="site">
+<iframe title="Экраны 1–6" width="390" height="6827" scrolling="no" data-src="../canvas/ConceptA.dc.html"></iframe>
+<iframe title="Экраны 7–10" width="390" height="3786" scrolling="no" data-src="../canvas/ConceptA2.dc.html"></iframe>
+</div></main>
+<script>
+const wrap = document.getElementById('wrap');
+const site = document.getElementById('site');
+for (const frame of site.querySelectorAll('iframe')) {
+  frame.src = `${frame.dataset.src}?preview=${Date.now()}`;
+}
+function resize(){
+  const scale = Math.min(1, document.documentElement.clientWidth / 390);
+  site.style.transform = `scale(${scale})`;
+  wrap.style.width = `${390 * scale}px`;
+  wrap.style.height = `${10613 * scale}px`;
+}
+window.addEventListener('resize', resize);
+resize();
+</script>
+</body>
+</html>
